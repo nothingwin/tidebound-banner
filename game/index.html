@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Banner — turn-based tactics on the lantern river</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0d1a28; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { width: min(100vw, calc(100vh * 1280 / 480)); aspect-ratio: 1280 / 480;
+           display: block; box-shadow: 0 8px 40px rgba(0,0,0,.6); cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="480"></canvas>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
