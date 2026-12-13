@@ -1,3 +1,6 @@
+// TIDEBOUND BANNER entrypoint: hands in game/ (3-map turn-based tactics,
+// initiative order, damage forecast, enemy AI) and screenshots/ as the
+// dossier the judge reads. Built for best-turn-based-tactics-game-20261213-1600.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
