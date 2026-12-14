@@ -22,7 +22,8 @@ Second Wind — 5 raider types including a Dread-aura boss, enemy AI
 that hunts your banner and mender, terrain costs/cover/height,
 counterattacks, crits, 3 difficulties, score, achievements,
 localStorage campaign progress, synthesized WebAudio score and SFX
-(no audio files), mouse + keyboard, staged peak-moment screenshots.
+(no audio files), mouse + keyboard, projectile/impact FX, and staged
+peak-moment screenshots frozen at the instant of impact.
 
 ## Play
 
@@ -41,7 +42,8 @@ U undo move · Tab cycle target · H field manual · M mute · R restart.
 - `game/index.html` — canvas shell (1280×480 landscape)
 - `game/src/config.js` — terrain, classes, maps, difficulties
 - `game/src/sim.js` — state, Dijkstra movement, combat, forecast, AI
-- `game/src/render.js` — board, units, panel, title/help/victory
+- `game/src/render.js` — painted board, hero-scale units, panel, title/help/victory
+- `game/src/fx.js` — projectile arcs, impact starbursts, buff markers, glow particles, damage floaters
 - `game/src/audio.js` — synthesized music + SFX
 - `game/src/main.js` — input, animation, screens, staged shots
 - `tests/test.mjs` — sim tests (`node tests/test.mjs`, 13 checks)
@@ -57,4 +59,5 @@ U undo move · Tab cycle target · H field manual · M mute · R restart.
   24/30, 25/30, 14/30 across the three maps (AI planner, not human)
 - `node tools/shots.mjs` → 4 screenshots 1280×480, each ≤256 KB,
   playtest title → battle → move → full round, 0 page errors
-- 5 documented revision rounds in `REVISIONS.md`
+- 8 documented revision rounds in `REVISIONS.md` (round 6–8: hero-scale
+  faction-tinted units, painted terrain, impact FX, blind duel vs v1)

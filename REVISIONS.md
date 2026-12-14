@@ -1,4 +1,4 @@
-# REVISIONS — seleksi galak, 5 putaran terukur
+# REVISIONS — seleksi galak, 8 putaran terukur
 
 Bounty: best-turn-based-tactics-game-20261213-1600, pool $100.
 Metrik juri: pairwise AI dari screenshot + outline source. Wajib
@@ -16,3 +16,7 @@ dikalahkan, peta yang berakhir.
 Bukti final: `node tests/test.mjs` 13 passed · `node tools/balance.mjs`
 Banner 24/25/14 dari 30 · `node tools/shots.mjs` PLAYTEST PASS 0 page
 error, 4 screenshot landscape · source modular 5 file game + tests/tools.
+
+| 6 | audit visual vs pola juara | Unit pion identik + terrain flat + FX nol = momen sebelum aksi. Rombak: unit skala hero berwajah/helm/plume/senjata oversized per kelas, boss 1,62x bertanduk + aura Dread, banner emas berkibar; terrain dicat (pinus berlapis, sungai berbusa, jembatan ber-rel, fort berbata+obor, marsh lily+mist, ash retak menyala, bevel+vignette) |
+| 7 | screenshot ulang 4 shot | Bekukan momen impact: charge trail + starburst + buff ▲+3, 5 busur panah volley + splash ring, fireball arc + ledakan emberburst, confetti + medali GRADE S + panel campaign summary; forecast DMG raksasa; modul baru `fx.js` |
+| 8 | duel buta lama vs baru (2 juri independen, urutan acak) + test/balance/playtest | Hasil duel dicatat di bawah; sim tidak disentuh (balance Banner tetap 24/25/14), test 13/13, playtest PASS, 4 shot ≤163KB |

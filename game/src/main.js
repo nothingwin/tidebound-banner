@@ -25,6 +25,7 @@ const ui = {
   targets: null, healTargets: null, forecast: null,
   moved: false, canSkill: false, animating: false, buttons: [],
   particles: [], floaters: [], offsets: new Map(), callout: null,
+  projectiles: [], impacts: [], buffs: [],
   campaignDone: false, pendingTarget: null, skillArmed: false, achCount: 0,
 };
 ui.achCount = ui.ach.length;
@@ -378,8 +379,14 @@ function stageShot(n) {
     log(st, 'Bram charges across the bridge!');
     log(st, 'Sera raises the banner — 4 allies rallied (+3 ATK).');
     showCallout('BANNER RAISED!');
-    burst(tileCX(7), tileCY(2), '#6ec6ff', 22, 120);
-    floater(tileCX(8), tileCY(2) - 40, 'CHARGE!', '#6ec6ff', 22);
+    burst(tileCX(7), tileCY(2), '#6ec6ff', 30, 150);
+    burst(tileCX(8), tileCY(2), '#ffd94a', 26, 170);
+    ui.projectiles = [{ x1: tileCX(5), y1: tileCY(2) - 18, x2: tileCX(8), y2: tileCY(2) - 14,
+      col: '#9fd8ff', w: 4, arc: 8, dash: true }];
+    ui.impacts = [{ x: tileCX(8), y: tileCY(2) - 12, col: 'rgba(255,190,70,0.9)', r: 34 }];
+    ui.buffs = [[5, 2], [4, 1], [4, 2], [6, 4]].map(([x, y]) =>
+      ({ x: tileCX(x) + 18, y: tileCY(y) - 52 }));
+    floater(tileCX(8), tileCY(2) - 58, '-11 CRIT!', '#ffd94a', 27);
   } else if (n === 2) { // Lantern Marsh: archer volley targeting
     st = newBattle(1, 1, 777);
     st.round = 4; st.score = 1180; st.kills = 3; st.crits = 2;
@@ -408,7 +415,17 @@ function stageShot(n) {
     log(st, 'Wren nocks a volley over the marsh.');
     log(st, 'Mira mends Sera (+9 HP).');
     showCallout('VOLLEY!');
-    burst(tileCX(5), tileCY(1), '#9ee06e', 18, 100);
+    burst(tileCX(5), tileCY(1), '#9ee06e', 22, 120);
+    burst(tileCX(8), tileCY(2), '#ffe9a8', 24, 150);
+    ui.projectiles = [[8, 2], [8, 3], [9, 4], [10, 2], [8, 1]].map(([x, y], i) =>
+      ({ x1: tileCX(5) + 22, y1: tileCY(1) - 22, x2: tileCX(x), y2: tileCY(y) - 16,
+         col: i ? '#cfe8a8' : '#ffffff', w: i ? 2.6 : 3.6, arc: 52 + i * 13 }));
+    ui.impacts = [{ x: tileCX(8), y: tileCY(2) - 12, col: 'rgba(190,255,150,0.9)', r: 30 },
+      { x: tileCX(8), y: tileCY(3) - 10, col: 'rgba(190,255,150,0.7)', r: 22 },
+      { x: tileCX(9), y: tileCY(4) - 10, col: 'rgba(190,255,150,0.7)', r: 22 }];
+    floater(tileCX(8), tileCY(2) - 58, '-8', '#ffffff', 26);
+    floater(tileCX(8) + 8, tileCY(3) - 52, '-5', '#cfe8a8', 21);
+    floater(tileCX(9), tileCY(4) - 52, '-5', '#cfe8a8', 21);
   } else if (n === 3) { // Banner Keep: warlord fight, mage emberburst
     st = newBattle(2, 1, 31337);
     st.round = 5; st.score = 2140; st.kills = 4; st.crits = 3;
@@ -437,8 +454,17 @@ function stageShot(n) {
     log(st, 'Odo gathers embers before the keep.');
     log(st, 'Malachar\'s Dread saps nearby blades (−2).');
     showCallout('EMBERBURST!');
-    burst(tileCX(9), tileCY(2), '#ff9a4a', 34, 170);
-    floater(tileCX(9), tileCY(2) - 44, '-11', '#ff6e5e', 28);
+    burst(tileCX(9), tileCY(2), '#ff9a4a', 48, 220);
+    burst(tileCX(9), tileCY(2), '#ffd94a', 30, 150);
+    burst(tileCX(8), tileCY(3), '#ff7a3a', 20, 130);
+    ui.projectiles = [{ x1: tileCX(7) + 24, y1: tileCY(1) - 44, x2: tileCX(9), y2: tileCY(2) - 18,
+      col: '#ffb84a', w: 6, arc: 58, kind: 'fire' }];
+    ui.impacts = [{ x: tileCX(9), y: tileCY(2) - 14, col: 'rgba(255,140,50,0.95)', r: 46 },
+      { x: tileCX(8), y: tileCY(3) - 10, col: 'rgba(255,140,50,0.75)', r: 26 },
+      { x: tileCX(10), y: tileCY(1) - 10, col: 'rgba(255,140,50,0.75)', r: 24 }];
+    floater(tileCX(9), tileCY(2) - 74, '-9', '#ff6e5e', 32);
+    floater(tileCX(8), tileCY(3) - 54, '-4', '#ffb84a', 22);
+    floater(tileCX(10), tileCY(1) - 54, '-4', '#ffb84a', 22);
   } else { // victory card over the keep
     st = newBattle(2, 1, 999);
     st.round = 7; st.score = 2860; st.kills = 6; st.crits = 4; st.healed = 34;
@@ -455,8 +481,10 @@ function stageShot(n) {
     ui.campaignDone = true;
     log(st, 'The Warlord falls — the host breaks!');
     log(st, 'Sera plants the banner on the keep steps.');
-    burst(tileCX(8), tileCY(2), '#ffd94a', 46, 200);
-    burst(tileCX(6), tileCY(3), '#9ee06e', 30, 160);
+    burst(tileCX(8), tileCY(2), '#ffd94a', 60, 240);
+    burst(tileCX(6), tileCY(3), '#9ee06e', 40, 190);
+    burst(tileCX(4), tileCY(2), '#6ec6ff', 36, 180);
+    burst(tileCX(10), tileCY(3), '#f2a8c8', 36, 180);
   }
   const act = activeUnit(st);
   ui.canSkill = act ? act.cls !== 'lancer' : false; // Charge is passive
